@@ -26,8 +26,8 @@ const barlow = Barlow({
 });
 
 const siteName = 'Shaan Painting DS Group Pty Ltd';
-const title = 'House Painters Melbourne | Interior & Exterior Painting';
-const description = 'Expert house painters in Melbourne offering interior and exterior painting services. Free quotes, fully insured, quality workmanship guaranteed.';
+const title = 'House Painters Traralgon, Warragul & Gippsland | Interior & Exterior Painting';
+const description = 'Expert house painters in Traralgon, Warragul & Gippsland offering interior and exterior painting services. Free quotes, fully insured, quality workmanship guaranteed.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shaanpainting.com.au/'),
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
   },
 
   keywords: [
-    'house painters Melbourne',
-    'painters Melbourne',
+    'house painters in Traralgon & Gippsland',
+    'painters in Traralgon & Gippsland',
     'house painters Geelong',
     'painters Geelong',
     'house painters Ballarat',
@@ -53,14 +53,14 @@ export const metadata: Metadata = {
     'painters Morwell',
     'painters Warragul',
     'painters Pakenham',
-    'interior painting Melbourne',
-    'exterior painting Melbourne',
+    'interior painting in Traralgon & Gippsland',
+    'exterior painting in Traralgon & Gippsland',
     'weatherboard painters',
     'residential painters',
     'commercial painters',
     'repaint specialists',
-    'Dulux painters Melbourne',
-    'free painting quote Melbourne',
+    'Dulux painters in Traralgon & Gippsland',
+    'free painting quote in Traralgon & Gippsland',
   ],
   applicationName: siteName,
   authors: [{ name: siteName }],

@@ -69,9 +69,9 @@ export default function Hero() {
         </div>
 
         <h1>
-          Premium Painting Services Across
+          Premium Painting Services in
           <br />
-          <em> Melbourne & Regional Victoria.</em>
+          <em> Traralgon, Warragul & Gippsland.</em>
         </h1>
 
         <p className={cx('hsub')}>
