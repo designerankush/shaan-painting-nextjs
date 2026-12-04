@@ -165,8 +165,8 @@ export const footerContent = {
       href: 'tel:0451644200',
     },
     email: {
-      label: 'contact@shaanpainting.com.au',
-      href: 'mailto:contact@shaanpainting.com.au',
+      label: 'contact@shaanpainting.com',
+      href: 'mailto:contact@shaanpainting.com',
     },
     cta: {
       label: 'Request a Quote',
@@ -414,8 +414,8 @@ export const quoteFormContent = {
       href: 'tel:0451644200',
     },
     email: {
-      label: 'contact@shaanpainting.com.au',
-      href: 'mailto:contact@shaanpainting.com.au',
+      label: 'contact@shaanpainting.com',
+      href: 'mailto:contact@shaanpainting.com',
     },
   },
 
