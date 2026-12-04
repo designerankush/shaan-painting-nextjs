@@ -13,6 +13,9 @@ export const locationTowns = [
   "Leongatha"
 ];
 
-export function locationSlug(town: string) {
-  return `painters-${town.toLowerCase().replace(/\s+/g, "-")}`;
+export function locationSlug(town: string): string {
+  return town
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-');
 }
