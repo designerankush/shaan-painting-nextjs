@@ -36,13 +36,33 @@ export default function Contact() {
             <h2 className={cx('sec-title wh')}>Request Your<br /><em style={{ color: 'var(--blueM)' }}>Free Quote.</em></h2>
             <p>Fill in the form and we'll get back within 24 hours with a detailed, no-obligation quote tailored to your project.</p>
             <div className={cx('cdetails')}>
-              <a href="tel:0451644200" className={cx('cd-phone')}><div className={cx('cd-phone-icon')}><PhoneIcon size={24} /></div><div><div className={cx('cd-phone-label')}>Call Us Anytime</div><div className={cx('cd-phone-num')}>0451 644 200</div></div></a>
-              <a href="mailto:contact@shaanpainting.com" className={cx('cd-row')}>
-                <div className={cx('cd-icon')}>
-                  <MailIcon size={20} /></div><div><div className={cx('cd-label')}>Email Us</div><div className={cx('cd-val')}>contact@shaanpainting.com</div>
+              <a href="tel:0451644200" className={cx('cd-phone')}>
+                <div className={cx('cd-phone-icon')}>
+                  <PhoneIcon size={24} />
+                </div>
+                <div>
+                  <div className={cx('cd-phone-label')}>Call Us Anytime</div>
+                  <div className={cx('cd-phone-num')}>0451 644 200</div>
                 </div>
               </a>
-              <div className={cx('cd-row')} style={{ cursor: 'default' }}><div className={cx('cd-icon')}><HomeIcon /></div><div><div className={cx('cd-label')}>Company</div><div className={cx('cd-val')}>Shaan Painting DS Group Pty Ltd</div></div></div>
+              <a href="mailto:contact@shaanpainting.com.au" className={cx('cd-row')}>
+                <div className={cx('cd-icon')}>
+                  <MailIcon size={20} />
+                </div>
+                <div>
+                  <div className={cx('cd-label')}>Email Us</div>
+                  <div className={cx('cd-val')}>contact@shaanpainting.com.au</div>
+                </div>
+              </a>
+              <div className={cx('cd-row')} style={{ cursor: 'default' }}>
+                <div className={cx('cd-icon')}>
+                  <HomeIcon />
+                </div>
+                <div>
+                  <div className={cx('cd-label')}>Company</div>
+                  <div className={cx('cd-val')}>Shaan Painting DS Group Pty Ltd</div>
+                </div>
+              </div>
             </div>
           </div>
 

@@ -165,8 +165,8 @@ export const footerContent = {
       href: 'tel:0451644200',
     },
     email: {
-      label: 'contact@shaanpainting.com',
-      href: 'mailto:contact@shaanpainting.com',
+      label: 'contact@shaanpainting.com.au',
+      href: 'mailto:contact@shaanpainting.com.au',
     },
     cta: {
       label: 'Request a Quote',
@@ -181,8 +181,8 @@ export const footerContent = {
 };
 
 export const services = [
-  ['01', '🏠', 'Interior House Painting Melbourne', 'Walls, ceilings, trims and built-ins. We protect your furnishings, fill and sand all defects, and deliver a smooth lasting finish.'],
-  ['02', '🛋️', 'Exterior House Painters Melbourne', 'Full repaints — weatherboard prep, power wash, prime and topcoat. We restore aged exteriors to pristine condition that lasts.'],
+  ['01', '🏠', 'Interior House Painting in Traralgon & Gippsland', 'Walls, ceilings, trims and built-ins. We protect your furnishings, fill and sand all defects, and deliver a smooth lasting finish.'],
+  ['02', '🛋️', 'Exterior House Painters Traralgon & Gippsland', 'Full repaints — weatherboard prep, power wash, prime and topcoat. We restore aged exteriors to pristine condition that lasts.'],
   ['03', '🖌️', 'Weatherboard Restoration', 'Specialist stripping and repainting of deteriorated weatherboard — full surface repair, prime and premium topcoats applied.'],
   ['04', '🚪', 'New Home Painting', 'Heritage doors, French doors, window frames — stained, painted or varnished to bring timber back to life beautifully.'],
   ['05', '🏗️', 'Commercial Painting Services', 'Working alongside builders on new homes and renovations — on time, on budget, and to exact specification every time.'],
@@ -414,8 +414,8 @@ export const quoteFormContent = {
       href: 'tel:0451644200',
     },
     email: {
-      label: 'contact@shaanpainting.com',
-      href: 'mailto:contact@shaanpainting.com',
+      label: 'contact@shaanpainting.com.au',
+      href: 'mailto:contact@shaanpainting.com.au',
     },
   },
 
