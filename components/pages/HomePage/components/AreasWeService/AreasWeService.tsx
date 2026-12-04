@@ -116,11 +116,9 @@ export default function AreasWeService() {
             <p className={styles.eyebrow}>
               {eyebrow}
             </p>
-
             <h2 className={styles.title}>
               {title}
             </h2>
-
             <p className={styles.description}>
               {description}
             </p>
@@ -166,7 +164,6 @@ export default function AreasWeService() {
 
             <div>
               <h3>Traralgon & Gippsland</h3>
-
               <p>Local painting specialists</p>
             </div>
           </div>
