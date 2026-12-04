@@ -2,34 +2,43 @@
 
 import { useMemo, useState } from 'react';
 import styles from './AreasWeService.module.css';
-import { areasWeServiceContent } from '@/data/siteData'; 
+import { areasWeServiceContent } from '@/data/siteData';
+
 import { useQuotePopup } from '@/components/common/QuotePopupProvider/QuotePopupProvider';
 
-function cx(...classes: Array<string | false | null | undefined>) {
-  return classes
-    .flatMap((item) => (item ? item.split(' ') : []))
-    .filter(Boolean)
-    .map((name) => styles[name] ?? name)
-    .join(' ');
-}
-
-function normalize(value: string) {
-  return value.toLowerCase().trim();
-}
-
-function SearchIcon() {
+function LocationIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
     </svg>
   );
 }
 
-function ChevronIcon() {
+function SearchIcon() {
   return (
-    <svg className={styles.areaBlockChevron} viewBox="0 0 24 24" aria-hidden="true">
-      <polyline points="6 9 12 15 18 9" />
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m16 16 5 5" />
     </svg>
   );
 }
@@ -37,149 +46,201 @@ function ChevronIcon() {
 function QuoteIcon() {
   return (
     <svg
-      width="15"
-      height="15"
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
-      viewBox="0 0 24 24"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-5a8.5 8.5 0 1 1 15-3.5Z" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.7 9.7a16 16 0 0 0 6.6 6.6l1.3-1.3a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z" />
     </svg>
   );
 }
 
 export default function AreasWeService() {
-  const { openQuotePopup } = useQuotePopup();
   const [search, setSearch] = useState('');
-  const [openRegions, setOpenRegions] = useState<string[]>([]);
 
-  const { eyebrow, title, description, searchPlaceholder, cta, footer, areas } =
-    areasWeServiceContent;
+  const { openQuotePopup } = useQuotePopup();
 
-  const filteredAreas = useMemo(() => {
-    const query = normalize(search);
+  const {
+    eyebrow,
+    title,
+    description,
+    searchPlaceholder,
+    cta,
+    footer,
+    towns,
+  } = areasWeServiceContent;
 
-    if (!query) {
-      return areas.map((area) => ({
-        ...area,
-        filteredSuburbs: area.suburbs,
-      }));
-    }
+  const filteredTowns = useMemo(() => {
+    const keyword = search.trim().toLowerCase();
 
-    return areas
-      .map((area) => {
-        const regionMatch = normalize(area.region).includes(query);
-
-        const filteredSuburbs = regionMatch
-          ? area.suburbs
-          : area.suburbs.filter((suburb) => normalize(suburb).includes(query));
-
-        return {
-          ...area,
-          filteredSuburbs,
-        };
-      })
-      .filter((area) => area.filteredSuburbs.length > 0);
-  }, [areas, search]);
-
-  const toggleRegion = (region: string) => {
-    setOpenRegions((current) =>
-      current.includes(region)
-        ? current.filter((item) => item !== region)
-        : [...current, region]
+    return towns.filter((town) =>
+      town.toLowerCase().includes(keyword)
     );
-  };
+  }, [search, towns]);
 
   return (
-    <section className={styles.areasSec} id="areas">
-      <div className={styles.areasInner}>
-        <div className={cx('areasTop', 'reveal')}>
-          <div>
-            <p className={styles.eyebrow}>{eyebrow}</p>
-            <h2 className={cx('sec-title wh reveal')}>{title}</h2>
-            <p>{description}</p>
+    <section
+      className={styles.areasSection}
+      id="areas"
+    >
+      <div className="container">
+
+        {/* Section Header */}
+        <div className={styles.sectionHeader}>
+
+          <div className={styles.headingContent}>
+            <p className={styles.eyebrow}>
+              {eyebrow}
+            </p>
+
+            <h2 className={styles.title}>
+              {title}
+            </h2>
+
+            <p className={styles.description}>
+              {description}
+            </p>
           </div>
 
-          <div className={styles.areasTopRight}>
-            <div className={styles.areasSearchbox}>
+          <div className={styles.headerActions}>
+
+            {/* Search */}
+            <div className={styles.searchBox}>
               <SearchIcon />
 
               <input
-                type="text"
+                type="search"
                 value={search}
+                onChange={(event) =>
+                  setSearch(event.target.value)
+                }
                 placeholder={searchPlaceholder}
-                autoComplete="off"
-                onChange={(event) => setSearch(event.target.value)}
+                aria-label="Search service areas"
               />
             </div>
 
-           <button
+            {/* Quote Button */}
+            <button
               type="button"
-              className={styles.areasSbtn}
+              className={styles.quoteButton}
               onClick={openQuotePopup}
             >
-              <QuoteIcon /> Free Quote
+              <QuoteIcon />
+              {cta.label}
             </button>
+
           </div>
         </div>
 
-        <div className={cx('areasGrid', 'reveal', 'rd1')}>
-          {filteredAreas.map((area) => {
-            const isOpen = openRegions.includes(area.region) || Boolean(search);
+        {/* Area Information */}
+        <div className={styles.regionHeader}>
 
-            return (
-              <div
-                className={cx('areaBlock', isOpen && 'open')}
-                key={area.region}
-              >
-                <button
-                  type="button"
-                  className={styles.areaBlockHead}
-                  onClick={() => toggleRegion(area.region)}
-                  aria-expanded={isOpen}
-                >
-                  <span className={styles.areaBlockName}>
-                    <span className={styles.areaBlockIco}>{area.icon}</span>
-                    {area.region}
-                  </span>
+          <div className={styles.regionTitle}>
+            <span className={styles.regionIcon}>
+              <LocationIcon />
+            </span>
 
-                  <span className={styles.areaBlockBadge}>
-                    {area.suburbs.length} suburbs
-                  </span>
+            <div>
+              <h3>Traralgon & Gippsland</h3>
 
-                  <ChevronIcon />
-                </button>
+              <p>Local painting specialists</p>
+            </div>
+          </div>
 
-                <div className={styles.areaSubs}>
-                  {area.filteredSuburbs.map((suburb) => (
-                    <div className={styles.areaSub} key={suburb}>
-                      <div className={styles.areaSubDot}></div>
-                      <span>{suburb}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+          <span className={styles.areaCount}
+            aria-live="polite"
+          >
+            {search.trim()
+              ? `${filteredTowns.length} of ${towns.length} towns`
+              : `${towns.length} service areas`}
+          </span>
+
         </div>
 
-        {filteredAreas.length === 0 && (
-          <div className={styles.noResults}>
-            <h3>No suburb found</h3>
-            <p>Try another suburb or call us to confirm your location.</p>
+        {/* Town Cards */}
+        {filteredTowns.length > 0 ? (
+          <div className={styles.townsGrid}>
+
+            {filteredTowns.map((town) => (
+              <div
+                className={styles.townCard}
+                key={town}
+              >
+                <div className={styles.townIcon}>
+                  <LocationIcon />
+                </div>
+
+                <div className={styles.townContent}>
+                  <h3>{town}</h3>
+
+                  <span className={styles.available}>
+                    <span className={styles.statusDot} />
+                    Service available
+                  </span>
+                </div>
+              </div>
+            ))}
+
+          </div>
+        ) : (
+          <div className={styles.emptyState}>
+            <SearchIcon />
+            <h3>No matching towns found</h3>
+            <p>
+              Try another town or contact our team.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+            >
+              Clear Search
+            </button>
           </div>
         )}
 
-        <div className={styles.areasFoot}>
-          <p>
-            <strong>{footer.text.split('?')[0]}?</strong>
-            {footer.text.includes('?') ? footer.text.split('?')[1] : ''}
-          </p>
+        {/* Footer CTA */}
+        <div className={styles.footer}>
 
-          <a href={footer.phoneHref}>📞 {footer.phoneLabel}</a>
+          <div className={styles.footerContent}>
+            <strong>{footer.title}</strong>
+
+            <span>{footer.text}</span>
+          </div>
+
+          <a
+            href={footer.phoneHref}
+            className={styles.phoneLink}
+          >
+            <PhoneIcon />
+            {footer.phoneLabel}
+          </a>
+
         </div>
+
       </div>
     </section>
   );

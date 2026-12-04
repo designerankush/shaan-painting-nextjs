@@ -326,7 +326,7 @@ export const whyChooseContent = {
     },
     {
       icon: '🎨',
-      title: 'Melbourne Painters Who Actually Care About Prep.',
+      title: 'Traralgon & Gippsland Painters Who Actually Care About Prep.',
     },
     {
       icon: '🛡️',
@@ -381,7 +381,7 @@ export const googleTestimonialsContent = {
       name: 'Maudy Chirisa',
       date: '2 months ago',
       avatarClass: 'avatarYellow',
-      text: 'I recently hired Shaan from Shaan Painting DS Group for a house painting job in Pakenham and I’m very happy with the result. At the time he didn’t have many reviews, but after speaking with him I decided to give him the opportunity — and he proved himself. Shaan is a professional and reliable house painter in Melbourne. He prepared the walls properly with sanding, patching, ...',
+      text: 'I recently hired Shaan from Shaan Painting DS Group for a house painting job in Pakenham and I’m very happy with the result. At the time he didn’t have many reviews, but after speaking with him I decided to give him the opportunity — and he proved himself. Shaan is a professional and reliable house painter in Traralgon & Gippsland. He prepared the walls properly with sanding, patching, ...',
       service: 'New Construction',
     }
   ],
@@ -510,7 +510,7 @@ export const servicesPageContent = {
     title: 'Professional Painting',
     highlight: 'Services.',
     description:
-      'Shaan Painting DS Group provides premium residential painting services across Melbourne and regional Victoria with honest quotes, expert preparation and flawless finishes.',
+      'Shaan Painting DS Group provides premium residential painting services across Traralgon & Gippsland and regional Victoria with honest quotes, expert preparation and flawless finishes.',
     stats: [
       { value: '500+', label: 'Projects Done' },
       { value: '10+', label: 'Years Exp.' },
@@ -632,152 +632,38 @@ export const servicesPageContent = {
   },
 };
 
-
 // Area we server
 export const areasWeServiceContent = {
   eyebrow: 'Where We Work',
-  title: 'Areas We Service',
+  title: 'Local Areas We Service',
   description:
-    'From residential to commercial projects — premium painting across Melbourne & Regional Victoria. 77+ suburbs covered.',
-  searchPlaceholder: 'Search suburb…',
+    'Your trusted local painters across Traralgon, Latrobe Valley and surrounding Gippsland towns.',
+  searchPlaceholder: 'Search your town...',
   cta: {
     label: 'Free Quote',
     href: 'tel:0451644200',
   },
   footer: {
-    text: "Don't see your suburb? We regularly travel across Victoria — call us to check.",
+    title: "Don't see your town?",
+    text: 'Contact our team to check service availability in your area.',
     phoneLabel: '0451 644 200',
     phoneHref: 'tel:0451644200',
   },
-  areas: [
-    {
-      region: 'South-East Melbourne',
-      icon: '🏙️',
-      suburbs: [
-        'Berwick',
-        'Pakenham',
-        'Cranbourne',
-        'Clyde North',
-        'Narre Warren',
-        'Dandenong',
-        'Keysborough',
-        'Springvale',
-        'Glen Waverley',
-        'Wheelers Hill',
-        'Clayton',
-        'Oakleigh',
-        'Richmond',
-        'Frankston',
-        'Brighton',
-      ],
-    },
-    {
-      region: 'Gippsland Region',
-      icon: '🌿',
-      suburbs: [
-        'Warragul',
-        'Drouin',
-        'Moe',
-        'Morwell',
-        'Traralgon',
-        'Leongatha',
-        'Sale',
-        'Bairnsdale',
-        'Inverloch',
-        'Venus Bay',
-        'Wonthaggi',
-        'Phillip Island',
-      ],
-    },
-    {
-      region: 'Melbourne West',
-      icon: '🌅',
-      suburbs: [
-        'Tarneit',
-        'Truganina',
-        'Werribee',
-        'Point Cook',
-        'Hoppers Crossing',
-        'Melton',
-        'Caroline Springs',
-        'Sunshine',
-        'Footscray',
-        'Williamstown',
-      ],
-    },
-    {
-      region: 'Ballarat Region',
-      icon: '🏔️',
-      suburbs: [
-        'Ballarat',
-        'Lucas',
-        'Delacombe',
-        'Alfredton',
-        'Sebastopol',
-        'Wendouree',
-        'Ballan',
-        'Creswick',
-      ],
-    },
-    {
-      region: 'Geelong & Surf Coast',
-      icon: '🌊',
-      suburbs: [
-        'Geelong',
-        'Belmont',
-        'Grovedale',
-        'Waurn Ponds',
-        'Torquay',
-        'Ocean Grove',
-        'Barwon Heads',
-        'Lara',
-        'Armstrong Creek',
-      ],
-    },
-    {
-      region: 'Macedon Ranges',
-      icon: '🌄',
-      suburbs: [
-        'Gisborne',
-        'Woodend',
-        'Kyneton',
-        'Romsey',
-        'Macedon',
-        'Sunbury',
-        'Daylesford',
-      ],
-    },
-    {
-      region: 'Melbourne North',
-      icon: '🌳',
-      suburbs: [
-        'Craigieburn',
-        'Mickleham',
-        'Roxburgh Park',
-        'Epping',
-        'South Morang',
-        'Greensborough',
-        'Diamond Creek',
-        'Eltham',
-      ],
-    },
-    {
-      region: 'Melbourne East',
-      icon: '🏡',
-      suburbs: [
-        'Ringwood',
-        'Croydon',
-        'Mitcham',
-        'Nunawading',
-        'Blackburn',
-        'Box Hill',
-        'Doncaster',
-        'Templestowe',
-      ],
-    },
+  towns: [
+    'Traralgon',
+    'Morwell',
+    'Moe',
+    'Churchill',
+    'Yinnar',
+    'Boolarra',
+    'Hazelwood North',
+    'Glengarry',
+    'Toongabbie',
+    'Cowwarr',
+    'Rosedale',
+    'Flynn',
   ],
 };
-
 
 export const mobileStickyContent = {
   call: {
