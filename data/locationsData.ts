@@ -14,7 +14,7 @@ export type LocationData = {
 export const locationsData: LocationData[] = [
   {
     "town": "Traralgon",
-    "slug": "painters-traralgon",
+    "slug": "traralgon",
     "h1": "Professional House Painters in Traralgon",
     "metaTitle": "House Painters Traralgon | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Traralgon, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -25,7 +25,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Morwell",
-    "slug": "painters-morwell",
+    "slug": "morwell",
     "h1": "Professional House Painters in Morwell",
     "metaTitle": "House Painters Morwell | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Morwell, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -36,7 +36,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Moe",
-    "slug": "painters-moe",
+    "slug": "moe",
     "h1": "Professional House Painters in Moe",
     "metaTitle": "House Painters Moe | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Moe, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -47,7 +47,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Warragul",
-    "slug": "painters-warragul",
+    "slug": "warragul",
     "h1": "Professional House Painters in Warragul",
     "metaTitle": "House Painters Warragul | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Warragul, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -58,7 +58,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Mirboo North",
-    "slug": "painters-mirboo-north",
+    "slug": "mirboo-north",
     "h1": "Professional House Painters in Mirboo North",
     "metaTitle": "House Painters Mirboo North | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Mirboo North, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -69,7 +69,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Inverloch",
-    "slug": "painters-inverloch",
+    "slug": "inverloch",
     "h1": "Professional House Painters in Inverloch",
     "metaTitle": "House Painters Inverloch | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Inverloch, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -80,7 +80,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Drouin",
-    "slug": "painters-drouin",
+    "slug": "drouin",
     "h1": "Professional House Painters in Drouin",
     "metaTitle": "House Painters Drouin | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Drouin, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -91,7 +91,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Willow Grove",
-    "slug": "painters-willow-grove",
+    "slug": "willow-grove",
     "h1": "Professional House Painters in Willow Grove",
     "metaTitle": "House Painters Willow Grove | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Willow Grove, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -102,7 +102,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Churchill",
-    "slug": "painters-churchill",
+    "slug": "churchill",
     "h1": "Professional House Painters in Churchill",
     "metaTitle": "House Painters Churchill | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Churchill, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -113,7 +113,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Hazelwood",
-    "slug": "painters-hazelwood",
+    "slug": "hazelwood",
     "h1": "Professional House Painters in Hazelwood",
     "metaTitle": "House Painters Hazelwood | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Hazelwood, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -124,7 +124,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Sale",
-    "slug": "painters-sale",
+    "slug": "sale",
     "h1": "Professional House Painters in Sale",
     "metaTitle": "House Painters Sale | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Sale, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
@@ -135,7 +135,7 @@ export const locationsData: LocationData[] = [
   },
   {
     "town": "Leongatha",
-    "slug": "painters-leongatha",
+    "slug": "leongatha",
     "h1": "Professional House Painters in Leongatha",
     "metaTitle": "House Painters Leongatha | Interior & Exterior Painting",
     "metaDescription": "Professional interior and exterior painters in Leongatha, Victoria. Request a free on-site painting quote from Shaan Painting. Call 0451 644 200.",
