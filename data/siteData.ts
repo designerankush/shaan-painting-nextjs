@@ -662,6 +662,9 @@ export const areasWeServiceContent = {
     'Cowwarr',
     'Rosedale',
     'Flynn',
+    'Mirboo North',
+    'Leongatha',
+    'Korumburra'
   ],
 };
 
