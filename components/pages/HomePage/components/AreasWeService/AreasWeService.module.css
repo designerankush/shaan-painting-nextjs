@@ -418,3 +418,5 @@
     transform: none;
   }
 }
+.townCard { text-decoration: none; color: inherit; cursor: pointer; }
+.townCard:focus-visible { outline: 2px solid #65b9fa; outline-offset: 3px; }

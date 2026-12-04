@@ -1,0 +1,60 @@
+.page { background: var(--white); color: var(--text); }
+.hero { padding: 120px 0 60px; background: radial-gradient(ellipse at bottom left, #123658, transparent 60%), var(--dark2); color: var(--white); }
+.heroGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.label { display: flex; align-items: center; gap: 8px; color: var(--blueM); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(2.6rem, 4.5vw, 4.5rem); line-height: 1.05; font-weight: 800; letter-spacing: -.025em; margin-bottom: 22px; }
+.hero h1 span { color: #65b9fa; }
+.heroText { color: #bfd0e0; line-height: 1.8; font-size: .96rem; max-width: 560px; }
+.actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 28px; }
+.primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 14px 24px; background: var(--blue); color: white; border: 1px solid var(--blue); font: 700 .78rem var(--font-inter),sans-serif; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+.primary:hover { background: var(--blue2); }
+.phone { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; white-space: nowrap; }
+.phone svg { color: var(--blueM); }
+.heroImage, .serviceImage { position: relative; overflow: hidden; background: var(--light); }
+.heroImage { aspect-ratio: 5 / 4; }
+.heroImage img, .serviceImage img { object-fit: cover; }
+.navigation { padding: 16px 0; background: var(--offW); border-bottom: 1px solid var(--border); }
+.navInner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--blueM); background: white; color: var(--blue); font-size: .78rem; font-weight: 600; }
+.back:hover { background: var(--blueL); }
+.breadcrumb { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .78rem; }
+.breadcrumb span:last-child { color: var(--blue); font-weight: 600; }
+.content { padding: 60px 0; }
+.intro { max-width: 950px; margin-bottom: 32px; }
+.eyebrow { color: var(--blue); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 12px; }
+.intro h2 { font-size: clamp(2rem,3.4vw,3.1rem); color: var(--navy); line-height: 1.12; margin-bottom: 16px; }
+.intro h2 span { color: var(--blue); }
+.intro > p:last-child, .cardBody > p { color: var(--muted); line-height: 1.85; font-size: .92rem; }
+.services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--border); min-width: 0; }
+.serviceImage { aspect-ratio: 16 / 9; }
+.serviceImage img { transition: transform .3s ease; }
+.card:hover .serviceImage img { transform: scale(1.025); }
+.cardBody { display: flex; flex-direction: column; flex: 1; padding: 28px; }
+.cardBody h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(1.35rem,2vw,1.85rem); color: var(--navy); margin-bottom: 16px; line-height: 1.15; }
+.serviceIcon { width: 46px; height: 46px; display: grid; place-items: center; flex-shrink: 0; background: var(--blueL); color: var(--blue); }
+.cardBody ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; list-style: none; margin: 22px 0; }
+.cardBody li { display: flex; align-items: flex-start; gap: 8px; font-size: .8rem; line-height: 1.5; }
+.cardBody li svg { color: var(--blue); flex-shrink: 0; }
+.textButton { margin-top: auto; padding-top: 18px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--blue); display: flex; align-items: center; justify-content: space-between; font: 700 .85rem var(--font-inter),sans-serif; cursor: pointer; }
+.trust { background: var(--offW); padding: 30px 0; border-block: 1px solid var(--border); }
+.trustGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.trustItem { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px; }
+.trustItem + .trustItem { border-left: 1px solid var(--border); }
+.trustIcon, .phoneIcon { display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; background: var(--blueL); color: var(--blue); }
+.trustItem h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 5px; }
+.trustItem p { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+.cta { padding: 55px 0; }
+.ctaBox { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 38px; padding: 48px; color: white; background: radial-gradient(ellipse at top right,#173b5c,transparent 55%),var(--dark2); }
+.ctaBox h2 { font-size: clamp(2rem,3.5vw,3.2rem); line-height: 1.1; margin-bottom: 14px; }
+.ctaActions { display: flex; flex-direction: column; gap: 16px; padding-left: 34px; border-left: 1px solid #ffffff30; }
+.ctaPhone { display: flex; align-items: center; gap: 14px; }
+.phoneIcon { background: #173651; color: var(--blueM); }
+.ctaPhone small { display: block; color: #bfd0e0; font-size: .75rem; margin-bottom: 5px; }
+.ctaPhone strong { display: block; font: 800 clamp(1.5rem,2.6vw,2.1rem) var(--font-barlow),sans-serif; white-space: nowrap; }
+.ctaNote { text-align: center; color: #bfd0e0; font-size: .72rem; }
+.page a:focus-visible,.page button:focus-visible { outline: 2px solid #65b9fa; outline-offset: 4px; }
+@media(max-width: 1050px) { .heroGrid { gap: 30px; } .cardBody { padding: 22px; } .trustItem { gap: 10px; padding: 12px; } .trustIcon { width: 44px; height: 44px; } .trustIcon svg { width: 23px; } .ctaBox { padding: 32px; gap: 24px; } }
+@media(max-width: 768px) { .hero { padding: 36px 0; } .heroGrid,.services,.trustGrid,.ctaBox { grid-template-columns: 1fr; } .heroImage { aspect-ratio: 4/3; } .hero h1 { font-size: clamp(2.3rem,8vw,3.4rem); } .actions { gap: 16px; } .content { padding: 38px 0; } .navInner { align-items: flex-start; flex-direction: column; gap: 12px; } .trust { padding: 8px 0; } .trustItem { justify-content: flex-start; padding: 18px 8px; } .trustItem + .trustItem { border-left: 0; border-top: 1px solid var(--border); } .cta { padding: 32px 0; } .ctaBox { padding: 28px 22px; } .ctaActions { padding: 22px 0 0; border-left: 0; border-top: 1px solid #ffffff30; } }
+@media(max-width: 420px) { .actions { align-items: stretch; flex-direction: column; } .actions .phone { justify-content: center; } .cardBody ul { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion: reduce) { .serviceImage img { transition: none; } .card:hover .serviceImage img { transform: none; } }

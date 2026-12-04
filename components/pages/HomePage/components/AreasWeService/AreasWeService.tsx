@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { locationSlug } from '@/data/locationIndex';
 import styles from './AreasWeService.module.css';
 import { areasWeServiceContent } from '@/data/siteData';
 
@@ -183,7 +185,8 @@ export default function AreasWeService() {
           <div className={styles.townsGrid}>
 
             {filteredTowns.map((town) => (
-              <div
+              <Link
+                href={`/location/${locationSlug(town)}`}
                 className={styles.townCard}
                 key={town}
               >
@@ -196,10 +199,10 @@ export default function AreasWeService() {
 
                   <span className={styles.available}>
                     <span className={styles.statusDot} />
-                    Service available
+                    View Painting Services →
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
 
           </div>
