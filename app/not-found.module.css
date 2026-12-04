@@ -1,0 +1,126 @@
+.errorPage {
+  padding: 120px 0 80px;
+  background: #f5f5f5;    
+}
+.wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.errorPage svg {
+    display: block
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-family: var(--font-barlow), sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.description {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.artwork {
+  margin: 10px auto 30px;
+  max-width: 960px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 45px rgba(13, 32, 64, 0.08);
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-width: 220px;
+  min-height: 52px;
+  padding: 14px 22px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.primaryButton {
+  background: var(--blue);
+  color: var(--white);
+  border: 1px solid var(--blue);
+}
+
+.primaryButton:hover {
+  background: var(--blue2);
+  border-color: var(--blue2);
+}
+
+.secondaryButton {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.secondaryButton:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.phone {
+  display: inline-block;
+  color: var(--navy);
+  text-decoration: none;
+  font-family: var(--font-barlow), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.phone:hover {
+  color: var(--blue);
+}
+
+@media (max-width: 768px) {
+  .description {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+
+  .artwork {
+    margin-bottom: 22px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .phone {
+    font-size: 1.3rem;
+  }
+}
