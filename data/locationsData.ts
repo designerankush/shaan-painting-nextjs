@@ -10,7 +10,6 @@ export type LocationData = {
   exterior: string;
 };
 
-
 export const locationsData: LocationData[] = [
   {
     "town": "Traralgon",
