@@ -216,120 +216,122 @@ export default function LocationPage({
     <main className={styles.locationPage}>
 
       {/* ============================
-          HERO SECTION
+        HERO SECTION
       ============================ */}
       <section className={styles.hero}>
-        <div className={`container ${styles.heroContainer}`}>
+        <div className={`container`}>
+          <div className={`div ${styles.heroContainer}`}>
 
-          <div className={styles.heroGrid}>
+            <div className={styles.heroGrid}>
 
-            <div className={styles.heroContent}>
+              <div className={styles.heroContent}>
 
-              <div className={styles.heroEyebrow}>
-                <Icon name="location" size={17} />
-                Your Local {data.town} Painters
-              </div>
-
-              <h1 className={styles.heroTitle}>
-                Professional House Painters in{' '}
-                <span>{data.town}</span>
-              </h1>
-
-              <p className={styles.heroDescription}>
-                Transform your home or business with
-                professional interior and exterior painting,
-                premium Dulux paint products and quality
-                workmanship.
-              </p>
-
-              {/* No Deposit Highlight */}
-
-              <div className={styles.paymentHighlight}>
-
-                <div className={styles.paymentIcon}>
-                  <Icon name="wallet" size={27} />
+                <div className={styles.heroEyebrow}>
+                  <Icon name="location" size={17} />
+                  Your Local {data.town} Painters
                 </div>
 
-                <div className={styles.paymentContent}>
-                  <strong>No Deposit Required</strong>
-                  <span>Pay After Completion.</span>
+                <h1 className={styles.heroTitle}>
+                  Professional House Painters in{' '}
+                  <span>{data.town}</span>
+                </h1>
+
+                <p className={styles.heroDescription}>
+                  Transform your home or business with
+                  professional interior and exterior painting,
+                  premium Dulux paint products and quality
+                  workmanship.
+                </p>
+
+                {/* No Deposit Highlight */}
+
+                <div className={styles.paymentHighlight}>
+
+                  <div className={styles.paymentIcon}>
+                    <Icon name="wallet" size={27} />
+                  </div>
+
+                  <div className={styles.paymentContent}>
+                    <strong>No Deposit Required</strong>
+                    <span>Pay After Completion.</span>
+                  </div>
+
+                  <div className={styles.paymentCheck}>
+                    <Icon name="check" size={20} />
+                  </div>
+
                 </div>
 
-                <div className={styles.paymentCheck}>
-                  <Icon name="check" size={20} />
+                {/* Hero Buttons */}
+                <div className={styles.heroActions}>
+                  <button
+                    type="button"
+                    className={styles.primaryButton}
+                    onClick={() => openQuotePopup()}
+                  >
+                    Get a Free Quote
+                    <Icon name="arrow" size={18} />
+                  </button>
+                  <a
+                    href="tel:0451644200"
+                    className={styles.heroPhone}
+                  >
+                    <Icon name="phone" size={21} />
+                    0451 644 200
+                  </a>
                 </div>
 
               </div>
 
-              {/* Hero Buttons */}
-              <div className={styles.heroActions}>
-                <button
-                  type="button"
-                  className={styles.primaryButton}
-                  onClick={() => openQuotePopup()}
-                >
-                  Get a Free Quote
-                  <Icon name="arrow" size={18} />
-                </button>
-                <a
-                  href="tel:0451644200"
-                  className={styles.heroPhone}
-                >
-                  <Icon name="phone" size={21} />
-                  0451 644 200
-                </a>
+              {/* Hero Photo */}
+
+              <div className={styles.heroImage}>
+                <Image
+                  src={images.hero}
+                  alt={`Professional house painting services in ${data.town}`}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={styles.heroPhoto}
+                />
+
+                <div className={styles.imageOverlay} />
+
+                <div className={styles.imageCaption}>
+                  <Icon name="location" size={17} />
+                  {data.town} &amp; Surrounding Areas
+                </div>
+
               </div>
 
             </div>
 
-            {/* Hero Photo */}
+            {/* Hero Trust Highlights */}
+            <div className={styles.heroTrust}>
+              <div className={styles.heroTrustItem}>
+                <Icon name="roller" size={27} />
 
-            <div className={styles.heroImage}>
-              <Image
-                src={images.hero}
-                alt={`Professional house painting services in ${data.town}`}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className={styles.heroPhoto}
-              />
-
-              <div className={styles.imageOverlay} />
-
-              <div className={styles.imageCaption}>
-                <Icon name="location" size={17} />
-                {data.town} &amp; Surrounding Areas
+                <div>
+                  <strong>Premium Dulux Paint</strong>
+                  <span>Professional quality products</span>
+                </div>
               </div>
 
-            </div>
-
-          </div>
-
-          {/* Hero Trust Highlights */}
-          <div className={styles.heroTrust}>
-            <div className={styles.heroTrustItem}>
-              <Icon name="roller" size={27} />
-
-              <div>
-                <strong>Premium Dulux Paint</strong>
-                <span>Professional quality products</span>
+              <div className={styles.heroTrustItem}>
+                <Icon name="quality" size={27} />
+                <div>
+                  <strong>Quality Workmanship</strong>
+                  <span>Attention to every detail</span>
+                </div>
               </div>
-            </div>
 
-            <div className={styles.heroTrustItem}>
-              <Icon name="quality" size={27} />
-              <div>
-                <strong>Quality Workmanship</strong>
-                <span>Attention to every detail</span>
-              </div>
-            </div>
+              <div className={styles.heroTrustItem}>
+                <Icon name="clipboard" size={27} />
 
-            <div className={styles.heroTrustItem}>
-              <Icon name="clipboard" size={27} />
-
-              <div>
-                <strong>Free On-Site Quotes</strong>
-                <span>No obligation</span>
+                <div>
+                  <strong>Free On-Site Quotes</strong>
+                  <span>No obligation</span>
+                </div>
               </div>
             </div>
           </div>
@@ -562,7 +564,7 @@ export default function LocationPage({
 
           {/* Premium Dulux Highlight */}
 
-          <div className={styles.duluxSection}> 
+          <div className={styles.duluxSection}>
 
             <div className={styles.duluxContent}>
               <h3>
