@@ -459,7 +459,7 @@
 .serviceDescription {
     margin: 0 0 22px;
     color: var(--muted);
-    font-size: 0.86rem;
+    font-size: 1rem;
     line-height: 1.9;
 }
 .serviceFeatures {
@@ -699,7 +699,7 @@
     font-weight: 800;
     line-height: 1.08;
     color: var(--navy);
-    margin: 0 0 18px;
+    margin: 0 0 10px;
 }
 .faqTitle span {
     display: block;
@@ -708,7 +708,7 @@
 .faqIntro {
     max-width: 340px;
     margin: 0 0 25px;
-    font-size: 0.89rem;
+    font-size: 1rem;
     line-height: 1.85;
     color: var(--muted);
 }
@@ -821,7 +821,7 @@
 .faqList {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 20px;
     min-width: 0;
 }
 .faqItem {
@@ -864,7 +864,7 @@
 }
 .faqQuestionText {
     flex: 1;
-    font-size: 0.91rem;
+    font-size: 1.125rem;
     line-height: 1.5;
     color: var(--navy);
     font-weight: 700;
@@ -927,7 +927,7 @@
     overflow: hidden;
 }
 .faqAnswer {
-    padding: 0 23px 23px 57px;
+    padding: 0 20px 20px 25px;
 }
 .faqAnswer p {
     border-top: 1px solid var(--border);
