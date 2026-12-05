@@ -1,104 +1,737 @@
 'use client';
 
-import Link from 'next/link';
+import { useState } from 'react';
 import Image from 'next/image';
-import type { ReactNode } from 'react';
+import Link from 'next/link';
 import type { LocationData } from '@/data/locationsData';
-import { locationImages } from '@/data/locationImages';
+import { getLocationFaqs } from '@/data/locationFaqs';
 import { useQuotePopup } from '@/components/common/QuotePopupProvider/QuotePopupProvider';
-import { PHONE_DISPLAY, PHONE_LINK } from '@/lib/constants';
 import styles from './LocationPage.module.css';
 
-const paths: Record<string, ReactNode> = {
-  pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
-  arrow: <path d="M7 17 17 7M7 7h10v10"/>,
-  back: <path d="M19 12H5m7-7-7 7 7 7"/>,
-  check: <path d="m5 12 4 4L19 6"/>,
-  shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,
-  quality: <><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></>,
-  clipboard: <><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></>,
-  roller: <><rect x="2" y="3" width="16" height="7" rx="2"/><path d="M18 6h3v7h-9v4"/><rect x="10" y="17" width="4" height="5" rx="1"/></>,
-  home: <path d="m3 10 9-7 9 7v11h-6v-8H9v8H3Z"/>,
-  phone: <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.7 9.7a16 16 0 0 0 6.6 6.6l1.3-1.3a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z"/>,
-};
+type IconName =
+  | 'check'
+  | 'wallet'
+  | 'roller'
+  | 'quality'
+  | 'clipboard'
+  | 'phone'
+  | 'home'
+  | 'arrow'
+  | 'back'
+  | 'chevron'
+  | 'message'
+  | 'location';
 
-function Icon({ name, size = 20 }: { name: string; size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+function Icon({
+  name,
+  size = 24,
+}: {
+  name: IconName;
+  size?: number;
+}) {
+  const paths: Record<IconName, React.ReactNode> = {
+    check: (
+      <path d="m5 12 4 4L19 6" />
+    ),
+
+    wallet: (
+      <>
+        <rect x="3" y="5" width="18" height="15" rx="2" />
+        <path d="M3 8V5l14-3v3" />
+        <path d="M21 11h-5a2 2 0 0 0 0 4h5" />
+        <path d="M17 13h.01" />
+      </>
+    ),
+
+    roller: (
+      <>
+        <rect x="3" y="3" width="14" height="6" rx="1" />
+        <path d="M17 6h3v7h-8v3" />
+        <rect x="10" y="16" width="4" height="6" rx="1" />
+      </>
+    ),
+
+    quality: (
+      <>
+        <circle cx="12" cy="9" r="6" />
+        <path d="m9 9 2 2 4-4" />
+        <path d="m8 14-2 8 6-3 6 3-2-8" />
+      </>
+    ),
+
+    clipboard: (
+      <>
+        <rect x="5" y="4" width="14" height="18" rx="2" />
+        <rect x="9" y="2" width="6" height="4" rx="1" />
+        <path d="m9 13 2 2 5-5" />
+      </>
+    ),
+
+    phone: (
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.7 9.7a16 16 0 0 0 6.6 6.6l1.3-1.3a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z" />
+    ),
+
+    home: (
+      <>
+        <path d="m3 10 9-8 9 8" />
+        <path d="M5 9v12h14V9" />
+        <path d="M9 21v-8h6v8" />
+      </>
+    ),
+
+    arrow: (
+      <>
+        <path d="M7 17 17 7" />
+        <path d="M7 7h10v10" />
+      </>
+    ),
+
+    back: (
+      <>
+        <path d="M19 12H5" />
+        <path d="m12 19-7-7 7-7" />
+      </>
+    ),
+
+    chevron: (
+      <path d="m9 18 6-6-6-6" />
+    ),
+
+    message: (
+      <>
+        <path d="M21 11a8 8 0 0 1-8 8H8l-5 3 1-6a8 8 0 1 1 17-5Z" />
+        <path d="M8 11h.01M12 11h.01M16 11h.01" />
+      </>
+    ),
+
+    location: (
+      <>
+        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name]}
+    </svg>
+  );
 }
 
-export default function LocationPage({ data }: { data: LocationData }) {
-  const { openQuotePopup } = useQuotePopup();
-  const services = [
-    { title: 'Interior Painting', icon: 'roller', image: locationImages.interior, alt: 'Interior painting project by Shaan Painting', text: data.interior, items: ['Walls & ceilings', 'Doors & trims', 'Bedrooms & living areas', 'Complete interior repaints'] },
-    { title: 'Exterior Painting', icon: 'home', image: locationImages.exterior, alt: 'Painted exterior and verandah by Shaan Painting', text: data.exterior, items: ['Exterior walls', 'Weatherboard restoration', 'Fences & timber', 'Decks & verandahs'] },
+const trustFeatures: {
+  icon: IconName;
+  title: string;
+  description: string;
+}[] = [
+    {
+      icon: 'wallet',
+      title: 'No Deposit Required',
+      description:
+        'No upfront payment. Pay after completion of the agreed painting work.',
+    },
+    {
+      icon: 'roller',
+      title: 'Premium Dulux Paint',
+      description:
+        'Quality paint products selected to suit your property and its surfaces.',
+    },
+    {
+      icon: 'quality',
+      title: '$10M Insurance',
+      description:
+        'Fully insured for your peace of mind, with public liability coverage throughout your painting project.',
+    },
+    {
+      icon: 'clipboard',
+      title: 'Free On-Site Quotes',
+      description:
+        'Clear quotations based on your property and project requirements.',
+    },
   ];
+
+const interiorFeatures = [
+  'Walls and ceilings',
+  'Doors, trims and skirting boards',
+  'Bedrooms and living spaces',
+  'Complete interior repaints',
+];
+
+const exteriorFeatures = [
+  'Exterior walls and cladding',
+  'Weatherboards and timber trims',
+  'Fences and exterior doors',
+  'Decks and verandahs',
+];
+
+type LocationImages = {
+  hero: string;
+  interior: string;
+  exterior: string;
+};
+
+/*
+ * Existing website photographs.
+ * Replace these paths if your actual project uses
+ * different location photographs.
+ */
+const defaultImages: LocationImages = {
+  hero: '/images/hero/hero-slide3.webp',
+  interior: '/images/gallery/gal3.webp',
+  exterior: '/images/hero/hero-slide4.webp',
+};
+
+type LocationPageProps = {
+  data: LocationData;
+  images?: LocationImages;
+};
+
+export default function LocationPage({
+  data,
+  images = defaultImages,
+}: LocationPageProps) {
+  const { openQuotePopup } = useQuotePopup();
+
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+
+  const faqs = getLocationFaqs(data.town, data.slug);
+
+  const toggleFaq = (index: number) => {
+    setActiveFaq((current) =>
+      current === index ? null : index
+    );
+  };
+
   return (
-    <main className={styles.page}>
+    <main className={styles.locationPage}>
+
+      {/* ============================
+          HERO SECTION
+      ============================ */}
       <section className={styles.hero}>
-        <div className="container">
+        <div className={`container ${styles.heroContainer}`}>
+
           <div className={styles.heroGrid}>
+
             <div className={styles.heroContent}>
-              <p className={styles.label}><Icon name="pin" size={17}/>{data.town}, Victoria</p>
-              <h1>{data.h1.slice(0, -data.town.length)}<span>{data.town}.</span></h1>
-              <p className={styles.heroText}>{data.heroDescription}</p>
-              <div className={styles.actions}>
-                <button type="button" className={styles.primary} onClick={openQuotePopup}>Get a Free Quote <Icon name="arrow"/></button>
-                <a className={styles.phone} href={PHONE_LINK}><Icon name="phone"/>{PHONE_DISPLAY}</a>
+
+              <div className={styles.heroEyebrow}>
+                <Icon name="location" size={17} />
+                Your Local {data.town} Painters
               </div>
+
+              <h1 className={styles.heroTitle}>
+                Professional House Painters in{' '}
+                <span>{data.town}</span>
+              </h1>
+
+              <p className={styles.heroDescription}>
+                Transform your home or business with
+                professional interior and exterior painting,
+                premium Dulux paint products and quality
+                workmanship.
+              </p>
+
+              {/* No Deposit Highlight */}
+
+              <div className={styles.paymentHighlight}>
+
+                <div className={styles.paymentIcon}>
+                  <Icon name="wallet" size={27} />
+                </div>
+
+                <div className={styles.paymentContent}>
+                  <strong>No Deposit Required</strong>
+                  <span>Pay After Completion.</span>
+                </div>
+
+                <div className={styles.paymentCheck}>
+                  <Icon name="check" size={20} />
+                </div>
+
+              </div>
+
+              {/* Hero Buttons */}
+              <div className={styles.heroActions}>
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  onClick={() => openQuotePopup()}
+                >
+                  Get a Free Quote
+                  <Icon name="arrow" size={18} />
+                </button>
+                <a
+                  href="tel:0451644200"
+                  className={styles.heroPhone}
+                >
+                  <Icon name="phone" size={21} />
+                  0451 644 200
+                </a>
+              </div>
+
             </div>
+
+            {/* Hero Photo */}
+
             <div className={styles.heroImage}>
-              <Image src={locationImages.hero} alt="Exterior painting project by Shaan Painting" fill priority sizes="(max-width: 768px) 100vw, 50vw"/>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className={styles.navigation}>
-        <div className="container">
-          <div className={styles.navInner}>
-            <Link className={styles.back} href="/"><Icon name="back" size={17}/> Back to Homepage</Link>
-            <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Painters {data.town}</span></nav>
-          </div>
-        </div>
-      </div>
-      <section className={styles.content}>
-        <div className="container">
-          <div className={styles.intro}>
-            <p className={styles.eyebrow}>Your local painting specialists</p>
-            <h2>Quality Painting. <span>Local Expertise.</span></h2>
-            <p>{data.introduction}</p>
-          </div>
-          <div className={styles.services}>
-            {services.map(service => <article className={styles.card} key={service.title}>
-              <div className={styles.serviceImage}><Image src={service.image} alt={service.alt} fill sizes="(max-width: 768px) 100vw, 50vw"/></div>
-              <div className={styles.cardBody}>
-                <h2><span className={styles.serviceIcon}><Icon name={service.icon} size={24}/></span>{service.title} in {data.town}</h2>
-                <p>{service.text}</p>
-                <ul>{service.items.map(item => <li key={item}><Icon name="check" size={16}/>{item}</li>)}</ul>
-                <button type="button" className={styles.textButton} onClick={openQuotePopup}>Get a Free Quote <Icon name="arrow"/></button>
+              <Image
+                src={images.hero}
+                alt={`Professional house painting services in ${data.town}`}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className={styles.heroPhoto}
+              />
+
+              <div className={styles.imageOverlay} />
+
+              <div className={styles.imageCaption}>
+                <Icon name="location" size={17} />
+                {data.town} &amp; Surrounding Areas
               </div>
-            </article>)}
+
+            </div>
+
           </div>
-        </div>
-      </section>
-      <section className={styles.trust} aria-label="Why choose Shaan Painting">
-        <div className="container">
-          <div className={styles.trustGrid}>
-            {[['shield','Fully Insured','Complete peace of mind'],['quality','Quality Workmanship','Attention to every detail'],['clipboard','Free On-Site Quotes','No obligation']].map(([icon,title,desc]) => <div className={styles.trustItem} key={title}><span className={styles.trustIcon}><Icon name={icon} size={28}/></span><div><h3>{title}</h3><p>{desc}</p></div></div>)}
-          </div>
-        </div>
-      </section>
-      <section className={styles.cta}>
-        <div className="container">
-          <div className={styles.ctaBox}>
-            <div><p className={styles.label}>Free on-site quotation</p><h2>Ready to transform your home?</h2><p className={styles.heroText}>Speak with your local {data.town} painting specialists today.</p></div>
-            <div className={styles.ctaActions}>
-              <a className={styles.ctaPhone} href={PHONE_LINK}><span className={styles.phoneIcon}><Icon name="phone" size={24}/></span><span><small>Call us directly</small><strong>{PHONE_DISPLAY}</strong></span></a>
-              <button className={styles.primary} type="button" onClick={openQuotePopup}>Get a Free Quote <Icon name="arrow"/></button>
-              <small className={styles.ctaNote}>No obligation · Free site visit</small>
+
+          {/* Hero Trust Highlights */}
+          <div className={styles.heroTrust}>
+            <div className={styles.heroTrustItem}>
+              <Icon name="roller" size={27} />
+
+              <div>
+                <strong>Premium Dulux Paint</strong>
+                <span>Professional quality products</span>
+              </div>
+            </div>
+
+            <div className={styles.heroTrustItem}>
+              <Icon name="quality" size={27} />
+              <div>
+                <strong>Quality Workmanship</strong>
+                <span>Attention to every detail</span>
+              </div>
+            </div>
+
+            <div className={styles.heroTrustItem}>
+              <Icon name="clipboard" size={27} />
+
+              <div>
+                <strong>Free On-Site Quotes</strong>
+                <span>No obligation</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ============================
+          BREADCRUMB
+      ============================ */}
+      <section className={styles.breadcrumbSection}>
+        <div className={`container ${styles.breadcrumbInner}`}>
+
+          <Link
+            href="/"
+            className={styles.backButton}
+          >
+            <Icon name="back" size={16} />
+            Back to Homepage
+          </Link>
+
+          <nav
+            className={styles.breadcrumb}
+            aria-label="Breadcrumb"
+          >
+            <Link href="/">
+              <Icon name="home" size={15} />
+              Home
+            </Link>
+            <Icon name="chevron" size={13} />
+
+            <span aria-current="page">
+              Painters {data.town}
+            </span>
+          </nav>
+
+        </div>
+      </section>
+
+      {/* ============================
+          INTRODUCTION SECTION
+      ============================ */}
+      <section className={styles.introSection}>
+        <div className="container">
+
+          <div className={styles.introContent}>
+            <p className={styles.eyebrow}>
+              Your Local Painting Specialists
+            </p>
+            <h2 className={styles.sectionTitle}>
+              Quality Painting.{' '}
+              <span>Local Expertise.</span>
+            </h2>
+            <p className={styles.introText}>
+              {data.introduction}
+            </p>
+            <p className={styles.introText}>
+              Choose Shaan Painting for professional surface
+              preparation, premium Dulux paint products and
+              attention to detail. With clear quotations,
+              no upfront deposit and payment after completion,
+              we aim to make your painting project in{' '}
+              {data.town} straightforward from start to finish.
+            </p>
+
+          </div>
+
+          {/* ============================
+              INTERIOR / EXTERIOR SERVICES
+          ============================ */}
+          <div className={styles.serviceGrid}>
+
+            {/* Interior Painting */}
+            <article className={styles.serviceCard}>
+              <div className={styles.serviceImage}>
+                <Image
+                  src={images.interior}
+                  alt={`Interior painting services in ${data.town}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={styles.servicePhoto}
+                />
+                <div className={styles.serviceImageLabel}>
+                  Interior Painting
+                </div>
+              </div>
+
+              <div className={styles.serviceContent}>
+
+                <div className={styles.serviceHeading}>
+
+                  <div className={styles.serviceIcon}>
+                    <Icon name="roller" size={27} />
+                  </div>
+
+                  <h2>
+                    Interior Painting in {data.town}
+                  </h2>
+
+                </div>
+
+                <p className={styles.serviceDescription}>
+                  {data.interior}
+                </p>
+
+                <ul className={styles.serviceFeatures}>
+                  {interiorFeatures.map((feature) => (
+                    <li key={feature}>
+                      <span className={styles.featureCheck}>
+                        <Icon name="check" size={13} />
+                      </span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  className={styles.serviceLink}
+                  onClick={() => openQuotePopup()}
+                >
+                  Request Interior Painting Quote
+                  <Icon name="arrow" size={18} />
+                </button>
+              </div>
+
+            </article>
+
+            {/* Exterior Painting */}
+
+            <article className={styles.serviceCard}>
+
+              <div className={styles.serviceImage}>
+                <Image
+                  src={images.exterior}
+                  alt={`Exterior painting services in ${data.town}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={styles.servicePhoto}
+                />
+                <div className={styles.serviceImageLabel}>
+                  Exterior Painting
+                </div>
+              </div>
+
+              <div className={styles.serviceContent}>
+
+                <div className={styles.serviceHeading}>
+                  <div className={styles.serviceIcon}>
+                    <Icon name="home" size={27} />
+                  </div>
+                  <h2>
+                    Exterior Painting in {data.town}
+                  </h2>
+                </div>
+
+                <p className={styles.serviceDescription}>
+                  {data.exterior}
+                </p>
+
+                <ul className={styles.serviceFeatures}>
+                  {exteriorFeatures.map((feature) => (
+                    <li key={feature}>
+                      <span className={styles.featureCheck}>
+                        <Icon name="check" size={13} />
+                      </span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  className={styles.serviceLink}
+                  onClick={() => openQuotePopup()}
+                >
+                  Request Exterior Painting Quote
+                  <Icon name="arrow" size={18} />
+                </button>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================
+          WHY CHOOSE SHAAN PAINTING
+      ============================ */}
+      <section className={styles.trustSection}>
+        <div className="container">
+
+          <div className={styles.trustHeading}>
+
+            <p className={styles.darkEyebrow}>
+              The Shaan Painting Difference
+            </p>
+
+            <h2>Why Choose Shaan Painting?</h2>
+
+            <p>
+              Professional results. Quality products.
+              Straightforward service.
+            </p>
+
+          </div>
+
+          <div className={styles.trustGrid}>
+
+            {trustFeatures.map((feature) => (
+              <article
+                className={styles.trustCard}
+                key={feature.title}
+              >
+
+                <div className={styles.trustIcon}>
+                  <Icon name={feature.icon} size={30} />
+                </div>
+
+                <h3>{feature.title}</h3>
+
+                <p>{feature.description}</p>
+
+              </article>
+            ))}
+
+          </div>
+
+          {/* Premium Dulux Highlight */}
+
+          <div className={styles.duluxSection}> 
+
+            <div className={styles.duluxContent}>
+              <h3>
+                Premium Paint. Exceptional Finish.
+              </h3>
+              <p>
+                We use premium Dulux paint products,
+                selecting suitable coatings for interior
+                and exterior surfaces to achieve attractive,
+                durable finishes.
+              </p>
+            </div>
+
+            <div className={styles.duluxIcon}>
+              <Icon name="roller" size={45} />
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================
+          LOCATION SPECIFIC FAQ
+      ============================ */}
+      <section className={styles.faqSection}>
+        <div className={`container ${styles.faqGrid}`}>
+
+          {/* Left Sidebar */}
+
+          <div className={styles.faqSidebar}>
+
+            <p className={styles.eyebrow}>
+              Help &amp; Information
+            </p>
+
+            <h2 className={styles.faqTitle}>
+              Frequently Asked{' '}
+              <span>Questions.</span>
+            </h2>
+
+            <p className={styles.faqIntro}>
+              Everything you need to know before starting
+              your painting project in {data.town}.
+            </p>
+
+            {/* Contact Panel */}
+
+            <div className={styles.faqContact}>
+
+              <div className={styles.contactPattern} />
+
+              <div className={styles.contactIcon}>
+                <Icon name="message" size={26} />
+              </div>
+
+              <h3>Still have a question?</h3>
+
+              <p>
+                Speak directly with our friendly painting
+                team to discuss your project.
+              </p>
+
+              <div className={styles.contactDivider} />
+
+              <a
+                href="tel:0451644200"
+                className={styles.contactPhone}
+              >
+
+                <Icon name="phone" size={24} />
+
+                <div>
+                  <span>Call us today</span>
+                  <strong>0451 644 200</strong>
+                </div>
+
+              </a>
+
+              <button
+                type="button"
+                className={styles.faqQuoteButton}
+                onClick={() => openQuotePopup()}
+              >
+                Get a Free Quote
+                <Icon name="arrow" size={18} />
+              </button>
+
+            </div>
+
+            <div className={styles.faqNote}>
+              <Icon name="check" size={17} />
+              No deposit. Free quotation. No obligation.
+            </div>
+
+          </div>
+
+          {/* Right Accordion */}
+
+          <div className={styles.faqList}>
+
+            {faqs.map((faq, index) => {
+
+              const isOpen = activeFaq === index;
+              const questionId = `faq-question-${data.slug}-${index}`;
+              const answerId = `faq-answer-${data.slug}-${index}`;
+
+              return (
+                <article
+                  key={faq.question}
+                  className={`${styles.faqItem} ${isOpen ? styles.faqActive : ''
+                    }`}
+                >
+
+                  <h3 className={styles.faqQuestionHeading}>
+
+                    <button
+                      type="button"
+                      id={questionId}
+                      className={styles.faqQuestion}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => toggleFaq(index)}
+                    >
+
+                      <span className={styles.faqNumber}>
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <span className={styles.faqQuestionText}>
+                        {faq.question}
+                      </span>
+
+                      <span className={styles.faqToggle}>
+                        <span />
+                        <span />
+                      </span>
+
+                    </button>
+
+                  </h3>
+
+                  <div
+                    id={answerId}
+                    role="region"
+                    aria-labelledby={questionId}
+                    aria-hidden={!isOpen}
+                    className={styles.faqAnswerWrap}
+                  >
+
+                    <div className={styles.faqAnswerInner}>
+
+                      <div className={styles.faqAnswer}>
+                        <p>{faq.answer}</p>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </article>
+              );
+            })}
+
+          </div>
+
+        </div>
+      </section>
+
     </main>
   );
 }

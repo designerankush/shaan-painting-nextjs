@@ -1,75 +1,1269 @@
-.page { background: var(--white); color: var(--text); }
-.hero { padding: 120px 0 60px; background: radial-gradient(ellipse at bottom left, #123658, transparent 60%), var(--dark2); color: var(--white); }
-.heroGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-.label { display: flex; align-items: center; gap: 8px; color: var(--blueM); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; margin-bottom: 16px; }
-.hero h1 { font-size: clamp(2.6rem, 4.5vw, 4.5rem); line-height: 1.05; font-weight: 800; letter-spacing: -.025em; margin-bottom: 22px; }
-.hero h1 span { color: #65b9fa; }
-.heroText { color: #bfd0e0; line-height: 1.8; font-size: .96rem; max-width: 560px; }
-.actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 28px; }
-.primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 14px 24px; background: var(--blue); color: white; border: 1px solid var(--blue); font: 700 .78rem var(--font-inter),sans-serif; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
-.primary:hover { background: var(--blue2); }
-.phone { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; white-space: nowrap; }
-.phone svg { color: var(--blueM); }
-.heroImage, .serviceImage { position: relative; overflow: hidden; background: var(--light); }
-.heroImage { aspect-ratio: 5 / 4; }
-.heroImage img, .serviceImage img { object-fit: cover; }
-.navigation { padding: 16px 0; background: var(--offW); border-bottom: 1px solid var(--border); }
-.navInner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-.back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--blueM); background: white; color: var(--blue); font-size: .78rem; font-weight: 600; }
-.back:hover { background: var(--blueL); }
-.breadcrumb { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .78rem; }
-.breadcrumb span:last-child { color: var(--blue); font-weight: 600; }
-.content { padding: 60px 0; }
-.intro { max-width: 950px; margin-bottom: 32px; }
-.eyebrow { color: var(--blue); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 12px; }
-.intro h2 { font-size: clamp(2rem,3.4vw,3.1rem); color: var(--navy); line-height: 1.12; margin-bottom: 16px; }
-.intro h2 span { color: var(--blue); }
-.intro > p:last-child, .cardBody > p { color: var(--muted); line-height: 1.85; font-size: .92rem; }
-.services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
-.card { display: flex; flex-direction: column; border: 1px solid var(--border); min-width: 0; }
-.serviceImage { aspect-ratio: 16 / 9; }
-.serviceImage img { transition: transform .3s ease; }
-.card:hover .serviceImage img { transform: scale(1.025); }
-.cardBody { display: flex; flex-direction: column; flex: 1; padding: 28px; }
-.cardBody h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(1.35rem,2vw,1.85rem); color: var(--navy); margin-bottom: 16px; line-height: 1.15; }
-.serviceIcon { width: 46px; height: 46px; display: grid; place-items: center; flex-shrink: 0; background: var(--blueL); color: var(--blue); }
-.cardBody ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; list-style: none; margin: 22px 0; }
-.cardBody li { display: flex; align-items: flex-start; gap: 8px; font-size: .8rem; line-height: 1.5; }
-.cardBody li svg { color: var(--blue); flex-shrink: 0; }
-.textButton { margin-top: auto; padding-top: 18px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--blue); display: flex; align-items: center; justify-content: space-between; font: 700 .85rem var(--font-inter),sans-serif; cursor: pointer; }
-.trust { background: var(--offW); padding: 30px 0; border-block: 1px solid var(--border); }
-.trustGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.trustItem { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px; }
-.trustItem + .trustItem { border-left: 1px solid var(--border); }
-.trustIcon, .phoneIcon { display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; background: var(--blueL); color: var(--blue); }
-.trustItem h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 5px; }
-.trustItem p { color: var(--muted); font-size: .76rem; line-height: 1.5; }
-.cta { padding: 55px 0; }
-.ctaBox { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 38px; padding: 48px; color: white; background: radial-gradient(ellipse at top right,#173b5c,transparent 55%),var(--dark2); }
-.ctaBox h2 { font-size: clamp(2rem,3.5vw,3.2rem); line-height: 1.1; margin-bottom: 14px; }
-.ctaActions { display: flex; flex-direction: column; gap: 16px; padding-left: 34px; border-left: 1px solid #ffffff30; }
-.ctaPhone { display: flex; align-items: center; gap: 14px; }
-.phoneIcon { background: #173651; color: var(--blueM); }
-.ctaPhone small { display: block; color: #bfd0e0; font-size: .75rem; margin-bottom: 5px; }
-.ctaPhone strong { display: block; font: 800 clamp(1.5rem,2.6vw,2.1rem) var(--font-barlow),sans-serif; white-space: nowrap; }
-.ctaNote { text-align: center; color: #bfd0e0; font-size: .72rem; }
-.page a:focus-visible,.page button:focus-visible { outline: 2px solid #65b9fa; outline-offset: 4px; }
-@media(max-width: 1050px) { 
-    .heroGrid { gap: 30px; } .cardBody { padding: 22px; } .trustItem { gap: 10px; padding: 12px; } .trustIcon { width: 44px; height: 44px; } .trustIcon svg { width: 23px; } .ctaBox { padding: 32px; gap: 24px; } 
+.locationPage {
+    width: 100%;
+    overflow: hidden;
+    background: var(--white);
+    color: var(--text);
 }
-@media(max-width: 768px) { 
-    .heroGrid,.services,.trustGrid,.ctaBox { grid-template-columns: 1fr; } 
-    .heroImage { aspect-ratio: 4/3; } .hero h1 { font-size: clamp(2.3rem,8vw,3.4rem); } 
-    .actions { gap: 16px; } .content { padding: 38px 0; } 
-    .navInner { align-items: flex-start; flex-direction: column; gap: 12px; } 
-    .trust { padding: 8px 0; } .trustItem { justify-content: flex-start; padding: 18px 8px; } 
-    .trustItem + .trustItem { border-left: 0; border-top: 1px solid var(--border); } 
-    .cta { padding: 32px 0; } 
-    .ctaBox { padding: 28px 22px; } .ctaActions { padding: 22px 0 0; border-left: 0; border-top: 1px solid #ffffff30; } 
+.locationPage button {
+    font-family: inherit;
 }
-@media(max-width: 420px) { 
-    .actions { align-items: stretch; flex-direction: column; } .actions .phone { justify-content: center; } .cardBody ul { grid-template-columns: 1fr; } 
+.locationPage button:focus-visible,
+.locationPage a:focus-visible {
+    outline: 2px solid #65b9fa;
+    outline-offset: 4px;
 }
-@media(prefers-reduced-motion: reduce) { 
-    .serviceImage img { transition: none; } .card:hover .serviceImage img { transform: none; } 
+.eyebrow,
+.darkEyebrow,
+.heroEyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+.eyebrow {
+    margin: 0 0 14px;
+    color: var(--blue);
+}
+
+.eyebrow::before,
+.darkEyebrow::before {
+    content: '';
+    width: 25px;
+    height: 2px;
+    flex-shrink: 0;
+    background: currentColor;
+}
+.sectionTitle {
+    margin: 0 0 22px;
+    color: var(--navy);
+    font-family: var(--font-barlow), sans-serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+.sectionTitle span {
+    color: var(--blue);
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero {
+    position: relative;
+    background: radial-gradient(ellipse at 12% 0%,
+            rgba(0, 113, 197, 0.13),
+            transparent 50%), var(--dark2);
+    color: var(--white);
+}
+.heroContainer {
+    padding-top: 120px;
+}
+.heroGrid {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: stretch;
+    gap: 60px;
+}
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 0;
+}
+.heroEyebrow {
+    color: #75bcf4;
+    margin-bottom: 20px;
+}
+.heroTitle {
+    margin: 0 0 20px;
+    font-family: var(--font-barlow), sans-serif;
+    font-size: clamp(2.8rem, 4.4vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    color: var(--white);
+}
+.heroTitle span {
+    color: #65b9fa;
+}
+.heroDescription {
+    max-width: 540px;
+    margin: 0 0 26px;
+    color: #b8ccdf;
+    font-size: 0.94rem;
+    line-height: 1.85;
+}
+
+/* =========================================
+   NO DEPOSIT HIGHLIGHT
+========================================= */
+.paymentHighlight {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    width: 100%;
+    max-width: 445px;
+    padding: 16px 18px;
+    margin-bottom: 27px;
+    background: linear-gradient(110deg,
+            rgba(0, 113, 197, 0.2),
+            rgba(0, 113, 197, 0.04));
+    border: 1px solid rgba(117, 188, 244, 0.25);
+    border-left: 3px solid #65b9fa;
+}
+.paymentIcon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: rgba(117, 188, 244, 0.13);
+    color: #90c9f5;
+}
+.paymentContent {
+    flex: 1;
+}
+.paymentContent strong {
+    display: block;
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+}
+.paymentContent span {
+    display: block;
+    margin-top: 5px;
+    color: #9ccdf1;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+.paymentCheck {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: rgba(117, 188, 244, 0.13);
+    color: #90c9f5;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.heroActions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+.primaryButton,
+.faqQuoteButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 53px;
+    padding: 15px 22px;
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    color: var(--white);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+.primaryButton:hover,
+.faqQuoteButton:hover {
+    background: var(--blue2);
+    border-color: var(--blue2);
+}
+.primaryButton svg,
+.faqQuoteButton svg {
+    transition: transform 0.25s ease;
+}
+.primaryButton:hover svg,
+.faqQuoteButton:hover svg {
+    transform: translate(2px, -2px);
+}
+.heroPhone {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+.heroPhone svg {
+    color: #75bcf4;
+}
+.heroPhone:hover {
+    color: #75bcf4;
+}
+
+/* =========================================
+   HERO IMAGE
+========================================= */
+.heroImage {
+    position: relative;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--navy);
+}
+.heroPhoto {
+    object-fit: cover;
+    object-position: center;
+}
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(6, 16, 28, 0.48),
+            transparent 45%);
+    pointer-events: none;
+}
+.imageCaption {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: rgba(6, 16, 28, 0.78);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+}
+.imageCaption svg {
+    color: #75bcf4;
+}
+
+/* =========================================
+   HERO TRUST STRIP
+========================================= */
+.heroTrust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 26px 0;
+    margin-top: 35px;
+    border-top: 1px solid rgba(184, 217, 245, 0.16);
+}
+.heroTrustItem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 5px 20px;
+}
+.heroTrustItem+.heroTrustItem {
+    border-left: 1px solid rgba(184, 217, 245, 0.16);
+}
+.heroTrustItem>svg {
+    color: #75bcf4;
+    flex-shrink: 0;
+}
+.heroTrustItem strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+.heroTrustItem span {
+    display: block;
+    margin-top: 6px;
+    color: #a6bdd0;
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+.breadcrumbSection {
+    background: var(--offW);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.breadcrumbInner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--blueM);
+    color: var(--blue);
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.backButton:hover {
+    color: var(--white);
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--muted);
+}
+
+.breadcrumb a:hover {
+    color: var(--blue);
+}
+
+.breadcrumb>span {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   QUALITY PAINTING. LOCAL EXPERTISE.
+========================================= */
+.introSection {
+    padding: 65px 0;
+    background: var(--white);
+}
+.introContent {
+    max-width: 1050px;
+    margin-bottom: 36px;
+}
+.introText {
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.9;
+    margin: 0 0 15px;
+}
+.introText:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   INTERIOR & EXTERIOR CARDS
+========================================= */
+.serviceGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+.serviceCard {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+.serviceCard:hover {
+    border-color: var(--blueM);
+    box-shadow: 0 12px 35px rgba(13, 32, 64, 0.07);
+}
+.serviceImage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--light);
+}
+.servicePhoto {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+.serviceCard:hover .servicePhoto {
+    transform: scale(1.045);
+}
+.serviceImageLabel {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 10px 19px;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+.serviceContent {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 27px;
+}
+.serviceHeading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+.serviceIcon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: var(--blueL);
+    color: var(--blue);
+}
+.serviceHeading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: var(--font-barlow), sans-serif;
+    font-size: clamp(1.4rem, 2vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.serviceDescription {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+.serviceFeatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 15px;
+    list-style: none;
+    padding: 0;
+    margin: auto 0 24px;
+}
+.serviceFeatures li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--text);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+.featureCheck {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background: var(--blueL);
+    color: var(--blue);
+    border-radius: 50%;
+}
+.serviceLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 19px 0 0;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+.serviceLink:hover {
+    color: var(--blue2);
+}
+
+.serviceLink svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+.serviceLink:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.duluxLogo {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+/* =========================================
+   WHY CHOOSE SHAAN PAINTING
+========================================= */
+.trustSection {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(0, 113, 197, 0.13),
+            transparent 50%),
+        var(--dark2);
+    padding: 60px 0;
+}
+.trustHeading {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto 30px;
+}
+.darkEyebrow {
+    justify-content: center;
+    color: #75bcf4;
+    margin: 0 0 14px;
+}
+.trustHeading h2 {
+    margin: 0 0 12px;
+    font-family: var(--font-barlow), sans-serif;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--white);
+}
+.trustHeading>p:last-child {
+    color: #b8ccdf;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin: 0;
+}
+.trustGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.trustCard {
+    position: relative;
+    padding: 25px;
+    background: rgba(0, 113, 197, 0.055);
+    border: 1px solid rgba(184, 217, 245, 0.14);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+.trustCard:hover {
+    background: rgba(0, 113, 197, 0.12);
+    border-color: rgba(117, 188, 244, 0.45);
+    transform: translateY(-3px);
+}
+.trustIcon {
+    display: grid;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    margin-bottom: 20px;
+    color: #75bcf4;
+    background: rgba(117, 188, 244, 0.09);
+    border: 1px solid rgba(117, 188, 244, 0.18);
+}
+.trustCard h3 {
+    margin: 0 0 10px;
+    color: var(--white);
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.trustCard p {
+    margin: 0;
+    color: #aebfd1;
+    font-size: 0.825rem;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PREMIUM DULUX PRODUCTS
+========================================= */
+.duluxSection {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 24px 30px;
+    margin-top: 24px;
+    background: var(--white);
+    border-left: 4px solid var(--blue);
+}
+.duluxBrand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    padding-right: 30px;
+    border-right: 1px solid var(--border);
+}
+.duluxSmallLabel {
+    font-size: 0.53rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+.duluxBrand strong {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 800;
+    font-style: italic;
+    color: #123c83;
+    line-height: 1.25;
+    letter-spacing: -0.06em;
+}
+.duluxLine {
+    display: block;
+    width: 95px;
+    height: 3px;
+    margin-top: 4px;
+    background: linear-gradient(to right,
+            #123c83,
+            #0071c5,
+            #69bce7);
+}
+.duluxContent {
+    flex: 1;
+}
+.duluxContent h3 {
+    color: var(--navy);
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+.duluxContent p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.75;
+}
+.duluxIcon {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    color: var(--blue);
+    background: var(--blueL);
+}
+
+/* =========================================
+   FAQ SECTION
+========================================= */
+.faqSection {
+    padding: 70px 0;
+    background: var(--offW);
+    border-bottom: 1px solid var(--border);
+}
+.faqGrid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) 1.5fr;
+    align-items: start;
+    gap: 65px;
+}
+.faqSidebar {
+    min-width: 0;
+}
+.faqTitle {
+    font-family: var(--font-barlow), sans-serif;
+    font-size: clamp(2.3rem, 3.6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--navy);
+    margin: 0 0 10px;
+}
+.faqTitle span {
+    display: block;
+    color: var(--blue);
+}
+.faqIntro {
+    max-width: 340px;
+    margin: 0 0 25px;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+/* =========================================
+   FAQ CONTACT PANEL
+========================================= */
+.faqContact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 27px;
+    background: var(--dark2);
+    color: var(--white);
+}
+.contactPattern {
+    position: absolute;
+    z-index: -1;
+    right: -65px;
+    top: -65px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    opacity: 0.7;
+    background: repeating-radial-gradient(circle,
+            transparent 0,
+            transparent 11px,
+            rgba(117, 188, 244, 0.13) 12px,
+            transparent 13px);
+    pointer-events: none;
+}
+.contactIcon {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    color: #75bcf4;
+    background: rgba(117, 188, 244, 0.13);
+}
+.faqContact h3 {
+    margin: 0 0 12px;
+    color: var(--white);
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+.faqContact>p {
+    color: #b8ccdf;
+    font-size: 0.84rem;
+    line-height: 1.75;
+    margin: 0;
+}
+.contactDivider {
+    height: 1px;
+    margin: 22px 0;
+    background: rgba(184, 217, 245, 0.17);
+}
+.contactPhone {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    margin-bottom: 22px;
+    color: var(--white);
+}
+.contactPhone>svg {
+    color: #75bcf4;
+    flex-shrink: 0;
+}
+.contactPhone span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.72rem;
+    color: #a6bdd0;
+}
+.contactPhone strong {
+    display: block;
+    color: var(--white);
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.contactPhone:hover strong {
+    color: #75bcf4;
+}
+.faqQuoteButton {
+    width: 100%;
+}
+.faqNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.6;
+}
+.faqNote svg {
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+.faqItem {
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+.faqItem:hover {
+    border-color: var(--blueM);
+}
+.faqActive {
+    border-color: var(--blue);
+    box-shadow: 0 6px 18px rgba(0, 113, 197, 0.04);
+}
+.faqQuestionHeading {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+}
+.faqQuestion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 77px;
+    padding: 20px 23px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+.faqNumber {
+    color: #8da3b6;
+    font-family: var(--font-barlow), sans-serif;
+    font-size: 1.04rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.faqQuestionText {
+    flex: 1;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--navy);
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+.faqToggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--blueL);
+    color: var(--blue);
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+.faqToggle span {
+    position: absolute;
+    width: 12px;
+    height: 1.7px;
+    background: currentColor;
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+.faqToggle span:last-child {
+    transform: rotate(90deg);
+}
+.faqActive .faqQuestionText,
+.faqActive .faqNumber {
+    color: var(--blue);
+}
+.faqActive .faqToggle {
+    background: var(--blue);
+    color: var(--white);
+}
+.faqActive .faqToggle span:last-child {
+    transform: rotate(0);
+    opacity: 0;
+}
+
+/* Smooth accordion animation */
+.faqAnswerWrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 0.3s ease,
+        opacity 0.25s ease;
+}
+.faqActive .faqAnswerWrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+.faqAnswerInner {
+    min-height: 0;
+    overflow: hidden;
+}
+.faqAnswer {
+    padding: 0 20px 20px 25px;
+}
+.faqAnswer p {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+@media (max-width: 1100px) {
+    .heroGrid {
+        gap: 35px;
+    }
+    .heroTitle {
+        font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+    }
+    .heroActions {
+        gap: 16px;
+    }
+    .heroPhone {
+        font-size: 1.3rem;
+    }
+    .heroImage {
+        min-height: 390px;
+    }
+    .serviceFeatures {
+        grid-template-columns: 1fr;
+    }
+    .trustGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .faqGrid {
+        gap: 30px;
+    }
+    .faqContact {
+        padding: 22px;
+    }
+    .faqQuestion {
+        padding: 18px;
+        gap: 12px;
+    }
+    .faqAnswer {
+        padding: 0 18px 20px 48px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+    .heroGrid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .heroContent {
+        padding: 36px 0 18px;
+    }
+    .heroEyebrow {
+        font-size: 0.65rem;
+        margin-bottom: 15px;
+    }
+    .heroTitle {
+        font-size: clamp(2.5rem, 9vw, 3rem);
+        margin-bottom: 16px;
+    }
+    .heroDescription {
+        font-size: 0.87rem;
+        margin-bottom: 22px;
+    }
+    .paymentHighlight {
+        padding: 13px 14px;
+        gap: 12px;
+        max-width: 100%;
+        margin-bottom: 22px;
+    }
+    .paymentIcon {
+        width: 42px;
+        height: 42px;
+    }
+    .paymentContent strong {
+        font-size: 1.25rem;
+    }
+    .paymentContent span {
+        font-size: 0.76rem;
+    }
+    .paymentCheck {
+        width: 25px;
+        height: 25px;
+    }
+    .heroActions {
+        width: 100%;
+        gap: 18px;
+    }
+    .primaryButton {
+        padding: 13px 17px;
+        min-height: 48px;
+        gap: 12px;
+        font-size: 0.7rem;
+    }
+    .heroPhone {
+        font-size: 1.22rem;
+        gap: 7px;
+    }
+    .heroPhone svg {
+        width: 17px;
+        height: 17px;
+    }
+    .heroImage {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+    .imageCaption {
+        left: 12px;
+        bottom: 12px;
+        padding: 8px 12px;
+        font-size: 0.65rem;
+    }
+    .heroTrust {
+        margin-top: 22px;
+        padding: 17px 0;
+        gap: 0;
+    }
+    .heroTrustItem {
+        flex-direction: column;
+        text-align: center;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 5px 7px;
+    }
+    .heroTrustItem>svg {
+        width: 23px;
+        height: 23px;
+    }
+    .heroTrustItem strong {
+        font-size: 0.68rem;
+        line-height: 1.4;
+    }
+
+    .heroTrustItem span {
+        display: none;
+    }
+    .breadcrumbSection {
+        padding: 12px 0;
+    }
+    .breadcrumbInner {
+        gap: 12px;
+    }
+    .backButton {
+        padding: 8px 10px;
+        font-size: 0.68rem;
+    }
+    .breadcrumb {
+        font-size: 0.68rem;
+        gap: 6px;
+    }
+    .introSection {
+        padding: 40px 0;
+    }
+    .eyebrow,
+    .darkEyebrow {
+        font-size: 0.66rem;
+        margin-bottom: 12px;
+    }
+    .sectionTitle {
+        font-size: 2.15rem;
+        margin-bottom: 18px;
+    }
+    .introText {
+        font-size: 0.86rem;
+        line-height: 1.85;
+    }
+    .introContent {
+        margin-bottom: 26px;
+    }
+    .serviceGrid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    .serviceContent {
+        padding: 20px;
+    }
+    .serviceHeading {
+        gap: 10px;
+    }
+    .serviceIcon {
+        width: 40px;
+        height: 40px;
+    }
+    .serviceIcon svg {
+        width: 23px;
+        height: 23px;
+    }
+    .serviceHeading h2 {
+        font-size: 1.6rem;
+    }
+    .serviceDescription {
+        font-size: 0.84rem;
+    }
+    .serviceFeatures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .serviceFeatures li {
+        font-size: 0.73rem;
+    }
+    .serviceLink {
+        font-size: 0.75rem;
+    }
+    .trustSection {
+        padding: 40px 0;
+    }
+    .trustHeading {
+        margin-bottom: 25px;
+    }
+    .trustHeading h2 {
+        font-size: 2.1rem;
+    }
+    .trustHeading>p:last-child {
+        font-size: 0.82rem;
+    }
+    .trustGrid {
+        gap: 10px;
+    }
+    .trustCard {
+        padding: 18px 14px;
+    }
+    .trustIcon {
+        width: 43px;
+        height: 43px;
+        margin-bottom: 14px;
+    }
+    .trustIcon svg {
+        width: 24px;
+        height: 24px;
+    }
+    .trustCard h3 {
+        font-size: 1.12rem;
+    }
+    .trustCard p {
+        font-size: 0.74rem;
+        line-height: 1.65;
+    }
+    .duluxSection {
+        padding: 20px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .duluxContent h3 {
+        font-size: 1.3rem;
+    }
+    .duluxContent p {
+        font-size: 0.8rem;
+    }
+    .duluxIcon {
+        display: none;
+    }
+    .faqSection {
+        padding: 40px 0;
+    }
+    .faqGrid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .faqTitle {
+        font-size: 2.5rem;
+    }
+    .faqTitle span {
+        display: inline;
+    }
+    .faqIntro {
+        max-width: 100%;
+        margin-bottom: 22px;
+    }
+    .faqContact {
+        padding: 24px;
+    }
+    .faqContact h3 {
+        font-size: 1.6rem;
+    }
+    .faqQuestion {
+        gap: 10px;
+        min-height: 66px;
+        padding: 16px;
+    }
+    .faqQuestionText {
+        font-size: 0.83rem;
+    }
+    .faqNumber {
+        font-size: 0.94rem;
+    }
+    .faqToggle {
+        width: 26px;
+        height: 26px;
+    }
+    .faqAnswer {
+        padding: 0 16px 18px 42px;
+    }
+    .faqAnswer p {
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .heroActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .heroPhone {
+        justify-content: center;
+    }
+    .serviceFeatures {
+        grid-template-columns: 1fr;
+    }
+    .trustCard {
+        padding: 14px 11px;
+    }
+    .paymentContent strong {
+        font-size: 1.13rem;
+    }
+    .paymentCheck {
+        display: none;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+    .locationPage *,
+    .locationPage *::before,
+    .locationPage *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 }
