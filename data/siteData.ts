@@ -348,7 +348,7 @@ export const googleTestimonialsContent = {
     source: 'Google',
     rating: '5.0',
     outOf: '/ 5.0',
-    count: 'Click here to show real review',
+    count: 'Click here to show real reviews',
   },
 
   reviews: [
