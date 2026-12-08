@@ -1,3 +1,5 @@
+import { additionalLocations } from './additionalLocations';
+
 export type LocationData = {
   town: string;
   slug: string;

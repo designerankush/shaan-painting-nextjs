@@ -21,6 +21,7 @@ const commonFaqs: LocationFaq[] = [
     },
 ];
 
+
 const localFaqs: Record<string, LocationFaq[]> = {
     traralgon: [
         {
@@ -184,6 +185,132 @@ const localFaqs: Record<string, LocationFaq[]> = {
         {
             question: 'Do you repaint weatherboard homes in Leongatha?',
             answer: 'Yes. We assess the condition of weatherboards and existing paintwork before recommending appropriate preparation and coatings.',
+        },
+    ],
+    yinnar: [
+        {
+            question:
+                'Do you paint rural homes in Yinnar?',
+            answer:
+                'Yes. We provide painting services for residential and rural properties, with preparation and finishes selected according to the property.',
+        },
+        {
+            question:
+                'Can you repaint weatherboard homes in Yinnar?',
+            answer:
+                'Yes. We assess existing weatherboards and coatings before recommending suitable preparation and premium exterior paint products.',
+        },
+    ],
+    boolarra: [
+        {
+            question:
+                'Do you paint traditional homes in Boolarra?',
+            answer:
+                'Yes. We can help refresh traditional properties while retaining their existing architectural character.',
+        },
+        {
+            question:
+                'Can you repaint verandahs and timber features in Boolarra?',
+            answer:
+                'Yes. We assess timber surfaces and existing coatings before recommending appropriate preparation and finishes.',
+        },
+    ],
+    'hazelwood-north': [
+        {
+            question:
+                'Do you paint large residential properties in Hazelwood North?',
+            answer:
+                'Yes. We provide painting services for residential properties of different sizes, with quotations based on the agreed scope of work.',
+        },
+        {
+            question:
+                'Can you paint rendered and timber exterior walls?',
+            answer:
+                'Yes. We assess each exterior material individually and recommend suitable preparation and compatible paint products.',
+        },
+    ],
+    glengarry: [
+        {
+            question:
+                'Do you paint newly purchased homes in Glengarry?',
+            answer:
+                'Yes. We can help personalise your new home with coordinated interior and exterior paint finishes.',
+        },
+        {
+            question:
+                'Do you offer complete house repaints in Glengarry?',
+            answer:
+                'Yes. We provide individual room painting and complete property repaints based on your requirements.',
+        },
+    ],
+    toongabbie: [
+        {
+            question:
+                'Do you provide painting services in Toongabbie, Victoria?',
+            answer:
+                'Yes. Shaan Painting offers residential and commercial painting services in Toongabbie, Victoria.',
+        },
+        {
+            question:
+                'Can you repaint older timber homes in Toongabbie?',
+            answer:
+                'Yes. We assess the existing timber and coatings to determine suitable preparation and exterior painting requirements.',
+        },
+    ],
+    cowwarr: [
+        {
+            question:
+                'Do you provide painting services for rural properties in Cowwarr?',
+            answer:
+                'Yes. We provide interior and exterior painting for residential and rural properties in Cowwarr.',
+        },
+        {
+            question:
+                'Can you repaint exterior fences and verandahs in Cowwarr?',
+            answer:
+                'Yes. Suitable fences, verandahs and timber surfaces can be included in your painting quotation.',
+        },
+    ],
+    rosedale: [
+        {
+            question:
+                'Do you paint established homes in Rosedale?',
+            answer:
+                'Yes. We can refresh traditional and modern homes with suitable interior and exterior paint finishes.',
+        },
+        {
+            question:
+                'Do you provide commercial painting in Rosedale?',
+            answer:
+                'Yes. We provide commercial painting services, with the project scope and scheduling discussed during quotation.',
+        },
+    ],
+    flynn: [
+        {
+            question:
+                'Do you provide residential painting in Flynn, Victoria?',
+            answer:
+                'Yes. We provide professional interior and exterior painting services for residential properties in Flynn.',
+        },
+        {
+            question:
+                'Can you maintain exterior paintwork on rural properties?',
+            answer:
+                'Yes. We assess existing exterior coatings and recommend suitable preparation and painting based on the condition of your property.',
+        },
+    ],
+    korumburra: [
+        {
+            question:
+                'Do you paint traditional weatherboard homes in Korumburra?',
+            answer:
+                'Yes. We assess existing weatherboards and timber features before recommending appropriate preparation and exterior coatings.',
+        },
+        {
+            question:
+                'Can you provide painting services during home renovations in Korumburra?',
+            answer:
+                'Yes. We can coordinate painting with your renovation requirements, subject to surface readiness and the agreed project schedule.',
         },
     ],
 };
