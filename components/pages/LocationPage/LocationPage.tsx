@@ -6,6 +6,7 @@ import Link from 'next/link';
 import type { LocationData } from '@/data/locationsData';
 import { getLocationFaqs } from '@/data/locationFaqs';
 import { useQuotePopup } from '@/components/common/QuotePopupProvider/QuotePopupProvider';
+import { getLocationFeatures } from '@/data/locationFeatures';
 import styles from './LocationPage.module.css';
 
 type IconName =
@@ -201,10 +202,13 @@ export default function LocationPage({
   images = defaultImages,
 }: LocationPageProps) {
   const { openQuotePopup } = useQuotePopup();
-
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-
   const faqs = getLocationFaqs(data.town, data.slug);
+
+  const {
+    interior: interiorFeatures,
+    exterior: exteriorFeatures,
+  } = getLocationFeatures(data.slug);
 
   const toggleFaq = (index: number) => {
     setActiveFaq((current) =>
@@ -237,10 +241,7 @@ export default function LocationPage({
                 </h1>
 
                 <p className={styles.heroDescription}>
-                  Transform your home or business with
-                  professional interior and exterior painting,
-                  premium Dulux paint products and quality
-                  workmanship.
+                  {data.heroDescription}
                 </p>
 
                 {/* No Deposit Highlight */}

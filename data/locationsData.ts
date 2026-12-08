@@ -1,4 +1,5 @@
 import { additionalLocations } from './additionalLocations';
+import { locationContent } from './locationContent';
 
 export type LocationData = {
   town: string;
@@ -12,7 +13,7 @@ export type LocationData = {
   exterior: string;
 };
 
-export const locationsData: LocationData[] = [
+const existingLocations: LocationData[] = [
   {
     "town": "Traralgon",
     "slug": "traralgon",
@@ -146,3 +147,19 @@ export const locationsData: LocationData[] = [
     "exterior": "For exterior painting in Leongatha, we assess weatherboards, timber trims and verandahs as part of the agreed project. A coordinated exterior scheme can bring together weatherboards, trim and verandahs. We assess existing coatings and discuss the timing of preparation and painting around suitable weather. Preparation may include cleaning, removing loose paint, sanding and applying compatible primers as required. We consider access and weather conditions before scheduling application, and discuss any additional repairs that are necessary. The aim is a neat, consistent finish that complements the property's existing materials and appearance. Contact our team for a free on-site quotation, where we can discuss colours, preparation requirements and the practical details of your next painting project."
   }
 ];
+
+
+export const locationsData: LocationData[] = [
+  ...existingLocations,
+  ...additionalLocations,
+].map((location) => ({
+  ...location,
+
+  ...(locationContent[location.slug] ?? {}),
+
+  metaTitle:
+    `House Painters ${location.town} | Shaan Painting`,
+
+  metaDescription:
+    `Professional interior and exterior painters in ${location.town}. Premium Dulux paint, no deposit and free quotes. Call 0451 644 200.`,
+}));
